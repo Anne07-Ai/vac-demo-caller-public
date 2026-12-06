@@ -1,0 +1,41 @@
+schema_version: "1.1"
+synthetic_only: true
+origin: http://127.0.0.1:8001
+scenarios:
+  - id: quarterly-report
+    endpoint: /api/report
+    page: /
+    identity_path: /identity
+    roles:
+      - role: admin
+        auth:
+          type: bearer
+          token_env: APP_DEMO_ADMIN
+        rules:
+          - rule_id: revenue-visibility
+            field: revenue
+            visibility: visible
+            checks:
+              - type: structured
+                json_path: $.revenue
+              - type: structured_dom
+                selector: "[data-testid='revenue']"
+              - type: visual
+                region: { x: 20, y: 85, w: 320, h: 100 }
+                text: Revenue 42000
+      - role: viewer
+        auth:
+          type: bearer
+          token_env: APP_DEMO_VIEWER
+        rules:
+          - rule_id: revenue-visibility
+            field: revenue
+            visibility: hidden
+            checks:
+              - type: structured
+                json_path: $.revenue
+              - type: structured_dom
+                selector: "[data-testid='revenue']"
+              - type: visual
+                region: { x: 20, y: 85, w: 320, h: 100 }
+                text: Revenue 42000
