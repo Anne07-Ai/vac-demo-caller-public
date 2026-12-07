@@ -12,6 +12,10 @@
   </p>
 </div>
 
+## Demo
+
+[Watch the 75-second VAC demo](https://youtu.be/HrMZhV9VUTM) to see a role-based visibility contract run locally and in GitHub Actions.
+
 ## What this demo checks
 
 An admin can see revenue in a synthetic quarterly report. A viewer sees **Revenue withheld**. This repo verifies that rule across three surfaces, since text hidden on screen can still be present in an API response or in the page's markup.
